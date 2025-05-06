@@ -1,5 +1,23 @@
 # ScottRadcliffGuitar
 
+## Description
+
+This app is for talking about and showcasing music. Particulary guitar music. And additionally, presenting ways to either get in contact with me or follow for more.
+
+Section
+
+- About
+- Contact
+- Articles
+- Home
+- Music
+
+
+
+
+
+## Stack Details
+
 To start your Phoenix server:
 
   * Run `mix setup` to install and setup dependencies

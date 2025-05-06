@@ -2,8 +2,8 @@ import Config
 
 # Configure your database
 config :scott_radcliff_guitar, ScottRadcliffGuitar.Repo,
-  username: "postgres",
-  password: "postgres",
+  username: "scott",
+  password: "",
   hostname: "localhost",
   database: "scott_radcliff_guitar_dev",
   stacktrace: true,
