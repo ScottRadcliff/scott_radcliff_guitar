@@ -18,6 +18,7 @@ defmodule ScottRadcliffGuitarWeb.Router do
     pipe_through :browser
 
     get "/", PageController, :home
+    resources "/music_assets", MusicController
   end
 
   # Other scopes may use custom stacks.

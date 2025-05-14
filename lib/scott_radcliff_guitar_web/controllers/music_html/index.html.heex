@@ -1,0 +1,15 @@
+<.header>
+  Listing Music assets
+  <:actions>
+    <.link href={~p"/music_assets/new"}>
+      <.button>New Music</.button>
+    </.link>
+  </:actions>
+</.header>
+
+<%= for asset <- @music_assets do %>
+  <h2><%= asset.title %></h2>
+  <%= raw(asset.embed_html) %>
+<% end %>
+
+
