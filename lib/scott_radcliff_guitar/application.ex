@@ -10,7 +10,8 @@ defmodule ScottRadcliffGuitar.Application do
     children = [
       ScottRadcliffGuitarWeb.Telemetry,
       ScottRadcliffGuitar.Repo,
-      {DNSCluster, query: Application.get_env(:scott_radcliff_guitar, :dns_cluster_query) || :ignore},
+      {DNSCluster,
+       query: Application.get_env(:scott_radcliff_guitar, :dns_cluster_query) || :ignore},
       {Phoenix.PubSub, name: ScottRadcliffGuitar.PubSub},
       # Start the Finch HTTP client for sending emails
       {Finch, name: ScottRadcliffGuitar.Finch},

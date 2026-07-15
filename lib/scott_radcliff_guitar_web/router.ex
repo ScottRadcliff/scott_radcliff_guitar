@@ -21,11 +21,18 @@ defmodule ScottRadcliffGuitarWeb.Router do
     pipe_through :browser
 
     get "/", PageController, :home
-    resources "/music_assets", MusicController
+    resources "/music_assets", MusicController, only: [:index, :show]
 
     get "/articles", ArticleController, :index
     get "/articles/:slug", ArticleController, :show
+  end
 
+  scope "/admin", ScottRadcliffGuitarWeb do
+    pipe_through [:browser, :require_authenticated_user, :require_admin]
+
+    get "/", AdminController, :index
+
+    resources "/music_assets", MusicController, only: [:new, :create, :edit, :update, :delete]
   end
 
   # Other scopes may use custom stacks.
@@ -66,7 +73,7 @@ defmodule ScottRadcliffGuitarWeb.Router do
   end
 
   scope "/", ScottRadcliffGuitarWeb do
-    pipe_through [:browser, :require_authenticated_user, :require_admin]
+    pipe_through [:browser, :require_authenticated_user]
 
     live_session :require_authenticated_user,
       on_mount: [{ScottRadcliffGuitarWeb.UserAuth, :ensure_authenticated}] do

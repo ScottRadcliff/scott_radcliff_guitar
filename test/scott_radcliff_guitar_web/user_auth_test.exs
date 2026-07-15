@@ -22,7 +22,7 @@ defmodule ScottRadcliffGuitarWeb.UserAuthTest do
       conn = UserAuth.log_in_user(conn, user)
       assert token = get_session(conn, :user_token)
       assert get_session(conn, :live_socket_id) == "users_sessions:#{Base.url_encode64(token)}"
-      assert redirected_to(conn) == ~p"/"
+      assert redirected_to(conn) == ~p"/admin"
       assert Accounts.get_user_by_session_token(token)
     end
 
@@ -216,7 +216,7 @@ defmodule ScottRadcliffGuitarWeb.UserAuthTest do
     test "redirects if user is authenticated", %{conn: conn, user: user} do
       conn = conn |> assign(:current_user, user) |> UserAuth.redirect_if_user_is_authenticated([])
       assert conn.halted
-      assert redirected_to(conn) == ~p"/"
+      assert redirected_to(conn) == ~p"/admin"
     end
 
     test "does not redirect if user is not authenticated", %{conn: conn} do
@@ -267,6 +267,33 @@ defmodule ScottRadcliffGuitarWeb.UserAuthTest do
       conn = conn |> assign(:current_user, user) |> UserAuth.require_authenticated_user([])
       refute conn.halted
       refute conn.status
+    end
+  end
+
+  describe "require_admin/2" do
+    test "allows a confirmed administrator", %{conn: conn} do
+      admin = admin_fixture()
+      conn = conn |> assign(:current_user, admin) |> UserAuth.require_admin([])
+
+      refute conn.halted
+      refute conn.status
+    end
+
+    test "redirects an unconfirmed user", %{conn: conn, user: user} do
+      conn = conn |> fetch_flash() |> assign(:current_user, user) |> UserAuth.require_admin([])
+
+      assert conn.halted
+      assert redirected_to(conn) == ~p"/users/log_in"
+
+      assert Phoenix.Flash.get(conn.assigns.flash, :error) ==
+               "You must log in as an administrator to access this page."
+    end
+
+    test "redirects an anonymous visitor", %{conn: conn} do
+      conn = conn |> fetch_flash() |> UserAuth.require_admin([])
+
+      assert conn.halted
+      assert redirected_to(conn) == ~p"/users/log_in"
     end
   end
 end

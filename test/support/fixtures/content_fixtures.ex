@@ -14,7 +14,7 @@ defmodule ScottRadcliffGuitar.ContentFixtures do
         body: "some body",
         published_at: ~U[2026-01-19 19:35:00Z],
         slug: "some slug",
-        status: "some status",
+        status: :published,
         title: "some title"
       })
       |> ScottRadcliffGuitar.Content.create_article()

@@ -1,30 +1,5 @@
 # ScottRadcliffGuitar
 
-## Description
-
-This app is for talking about and showcasing music. Particulary guitar music. And additionally, presenting ways to either get in contact with me or follow for more.
-
-Section
-
-- About
-- Contact
-- Articles
-- Home
-- Music
-
-
-
-
-
-## Stack Details
-
-To start your Phoenix server:
-
-  * Run `mix setup` to install and setup dependencies
-  * Start Phoenix endpoint with `mix phx.server` or inside IEx with `iex -S mix phx.server`
-
-Now you can visit [`localhost:4000`](http://localhost:4000) from your browser.
-
 ## Docker development
 
 Build and start the Phoenix app and PostgreSQL:
@@ -45,6 +20,35 @@ docker compose exec app mix test
 
 Stop the services with `docker compose down`. To also delete the development database and other
 Docker volumes, use `docker compose down --volumes`.
+
+### Administrator login
+
+The development container creates one confirmed administrator when it starts:
+
+```text
+Email: radcliffsc@gmail.com
+Password: radcliffsc@gmail.com
+```
+
+This intentionally weak password is for local development only. Override the initial credentials
+before the administrator is first created:
+
+```sh
+ADMIN_EMAIL='radcliffsc@gmail.com' \
+ADMIN_PASSWORD='a long unique password' \
+docker compose up --build
+```
+
+For local development without Docker, first ensure PostgreSQL is running and the database has been
+created and migrated. Then bootstrap the account with:
+
+```sh
+ADMIN_PASSWORD='a long unique password' mix run priv/repo/seeds.exs
+```
+
+Seeds are idempotent and do not reset an existing administrator's password, so changing these
+environment variables after the account exists has no effect. Change an existing password through
+`/users/settings`.
 
 Ready to run in production? Please [check our deployment guides](https://hexdocs.pm/phoenix/deployment.html).
 

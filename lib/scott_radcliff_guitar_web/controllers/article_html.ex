@@ -3,4 +3,3 @@ defmodule ScottRadcliffGuitarWeb.ArticleHTML do
 
   embed_templates "article/*"
 end
-

@@ -24,4 +24,3 @@ defmodule ScottRadcliffGuitarWeb.ArticleController do
     user && user.role == "admin"
   end
 end
-

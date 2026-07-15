@@ -23,6 +23,13 @@ defmodule ScottRadcliffGuitar.AccountsFixtures do
     user
   end
 
+  def admin_fixture(attrs \\ %{}) do
+    attrs
+    |> user_fixture()
+    |> ScottRadcliffGuitar.Accounts.User.confirm_changeset()
+    |> ScottRadcliffGuitar.Repo.update!()
+  end
+
   def extract_user_token(fun) do
     {:ok, captured_email} = fun.(&"[TOKEN]#{&1}[TOKEN]")
     [_, token | _] = String.split(captured_email.text_body, "[TOKEN]")

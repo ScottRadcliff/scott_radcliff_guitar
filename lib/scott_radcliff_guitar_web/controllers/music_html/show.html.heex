@@ -1,13 +1,12 @@
 <.header>
   {@music.title}
-  <:actions>
-    <.link href={~p"/music_assets/#{@music}/edit"}>
+  <:actions :if={ScottRadcliffGuitar.Accounts.User.admin?(@current_user)}>
+    <.link href={~p"/admin/music_assets/#{@music}/edit"}>
       <.button>Edit music</.button>
     </.link>
   </:actions>
 </.header>
 
-<%= raw(@music.embed_html) %>
-
+{raw(@music.embed_html)}
 
 <.back navigate={~p"/music_assets"}>Back to music_assets</.back>

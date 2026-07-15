@@ -5,7 +5,8 @@ defmodule ScottRadcliffGuitar.Content.Article do
   schema "articles" do
     field :title, :string
     field :slug, :string
-    field :body, :string        # markdown
+    # markdown
+    field :body, :string
     field :status, Ecto.Enum, values: [:draft, :published]
     field :published_at, :utc_datetime
 
@@ -15,9 +16,9 @@ defmodule ScottRadcliffGuitar.Content.Article do
   @doc false
   def changeset(article, attrs) do
     article
-    |> cast(attrs, [:title, :body, :status])
+    |> cast(attrs, [:title, :body, :status, :published_at])
     |> maybe_put_slug()
-    |> validate_required([:title, :body])
+    |> validate_required([:title, :body, :status])
   end
 
   defp maybe_put_slug(changeset) do
@@ -27,9 +28,4 @@ defmodule ScottRadcliffGuitar.Content.Article do
       changeset
     end
   end
-
 end
-
-
-
-

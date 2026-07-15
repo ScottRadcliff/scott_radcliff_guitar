@@ -94,6 +94,29 @@ defmodule ScottRadcliffGuitar.AccountsTest do
     end
   end
 
+  describe "bootstrap_admin/1" do
+    test "creates a confirmed administrator" do
+      attrs = valid_user_attributes()
+
+      assert {:ok, admin} = Accounts.bootstrap_admin(attrs)
+      assert admin.role == :admin
+      assert admin.confirmed_at
+      assert Accounts.get_user_by_email_and_password(admin.email, attrs.password)
+    end
+
+    test "returns an existing administrator without resetting the password" do
+      attrs = valid_user_attributes()
+      assert {:ok, admin} = Accounts.bootstrap_admin(attrs)
+
+      assert {:ok, same_admin} =
+               Accounts.bootstrap_admin(%{email: admin.email, password: "replacement password"})
+
+      assert same_admin.id == admin.id
+      assert Accounts.get_user_by_email_and_password(admin.email, attrs.password)
+      refute Accounts.get_user_by_email_and_password(admin.email, "replacement password")
+    end
+  end
+
   describe "change_user_registration/2" do
     test "returns a changeset" do
       assert %Ecto.Changeset{} = changeset = Accounts.change_user_registration(%User{})

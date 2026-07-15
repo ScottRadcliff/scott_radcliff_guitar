@@ -8,7 +8,6 @@ defmodule ScottRadcliffGuitar.Content do
 
   alias ScottRadcliffGuitar.Content.Article
 
-
   @doc """
   Lists all published articles
   """
@@ -20,7 +19,7 @@ defmodule ScottRadcliffGuitar.Content do
     |> Repo.all()
   end
 
-    # Admin / internal
+  # Admin / internal
   def list_all_articles do
     Repo.all(Article)
   end

@@ -15,9 +15,7 @@ defmodule ScottRadcliffGuitar.Repo.Migrations.CreateUsersAuthTables do
 
     create unique_index(:users, [:email])
 
-    create constraint(:users, :users_role_must_be_admin,
-             check: "role = 'admin'"
-           )
+    create constraint(:users, :users_role_must_be_admin, check: "role = 'admin'")
 
     create table(:users_tokens) do
       add :user_id, references(:users, on_delete: :delete_all), null: false

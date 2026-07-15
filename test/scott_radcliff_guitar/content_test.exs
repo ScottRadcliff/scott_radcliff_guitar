@@ -21,13 +21,19 @@ defmodule ScottRadcliffGuitar.ContentTest do
     end
 
     test "create_article/1 with valid data creates a article" do
-      valid_attrs = %{status: "some status", title: "some title", body: "some body", slug: "some slug", published_at: ~U[2026-01-19 19:35:00Z]}
+      valid_attrs = %{
+        status: :draft,
+        title: "some title",
+        body: "some body",
+        slug: "some slug",
+        published_at: ~U[2026-01-19 19:35:00Z]
+      }
 
       assert {:ok, %Article{} = article} = Content.create_article(valid_attrs)
-      assert article.status == "some status"
+      assert article.status == :draft
       assert article.title == "some title"
       assert article.body == "some body"
-      assert article.slug == "some slug"
+      assert article.slug == "some-title"
       assert article.published_at == ~U[2026-01-19 19:35:00Z]
     end
 
@@ -37,13 +43,20 @@ defmodule ScottRadcliffGuitar.ContentTest do
 
     test "update_article/2 with valid data updates the article" do
       article = article_fixture()
-      update_attrs = %{status: "some updated status", title: "some updated title", body: "some updated body", slug: "some updated slug", published_at: ~U[2026-01-20 19:35:00Z]}
+
+      update_attrs = %{
+        status: :published,
+        title: "some updated title",
+        body: "some updated body",
+        slug: "some updated slug",
+        published_at: ~U[2026-01-20 19:35:00Z]
+      }
 
       assert {:ok, %Article{} = article} = Content.update_article(article, update_attrs)
-      assert article.status == "some updated status"
+      assert article.status == :published
       assert article.title == "some updated title"
       assert article.body == "some updated body"
-      assert article.slug == "some updated slug"
+      assert article.slug == "some-updated-title"
       assert article.published_at == ~U[2026-01-20 19:35:00Z]
     end
 
