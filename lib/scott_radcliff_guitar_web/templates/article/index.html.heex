@@ -1,0 +1,12 @@
+
+<h1>Articles</h1>
+
+<ul>
+<%= for article <- @articles do %>
+  <li>
+    <.link href={~p"/articles/#{article.slug}"}>
+      <%= article.title %>
+    </.link>
+  </li>
+<% end %>
+</ul>

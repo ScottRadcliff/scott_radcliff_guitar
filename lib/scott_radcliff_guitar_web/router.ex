@@ -19,6 +19,10 @@ defmodule ScottRadcliffGuitarWeb.Router do
 
     get "/", PageController, :home
     resources "/music_assets", MusicController
+
+    get "/articles", ArticleController, :index
+    get "/articles/:slug", ArticleController, :show
+
   end
 
   # Other scopes may use custom stacks.
