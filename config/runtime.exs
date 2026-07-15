@@ -1,5 +1,13 @@
 import Config
 
+config :scott_radcliff_guitar,
+  contact_recipient: System.get_env("CONTACT_RECIPIENT", "radcliffsc@gmail.com"),
+  social_links: [
+    {"Spotify", System.get_env("SPOTIFY_URL", "https://open.spotify.com")},
+    {"YouTube", System.get_env("YOUTUBE_URL", "https://www.youtube.com")},
+    {"Instagram", System.get_env("INSTAGRAM_URL", "https://www.instagram.com")}
+  ]
+
 # config/runtime.exs is executed for all environments, including
 # during releases. It is executed after compilation and before the
 # system starts, so it is typically used to load production configuration

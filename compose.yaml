@@ -11,6 +11,10 @@ services:
       POSTGRES_DB: scott_radcliff_guitar_dev
       ADMIN_EMAIL: ${ADMIN_EMAIL:-radcliffsc@gmail.com}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-radcliffsc@gmail.com}
+      CONTACT_RECIPIENT: ${CONTACT_RECIPIENT:-radcliffsc@gmail.com}
+      SPOTIFY_URL: ${SPOTIFY_URL:-https://open.spotify.com}
+      YOUTUBE_URL: ${YOUTUBE_URL:-https://www.youtube.com}
+      INSTAGRAM_URL: ${INSTAGRAM_URL:-https://www.instagram.com}
       PORT: "4000"
     volumes:
       - .:/app

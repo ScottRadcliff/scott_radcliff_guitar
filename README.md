@@ -50,6 +50,21 @@ Seeds are idempotent and do not reset an existing administrator's password, so c
 environment variables after the account exists has no effect. Change an existing password through
 `/users/settings`.
 
+### Contact form and social links
+
+Contact submissions are delivered to `radcliffsc@gmail.com` by default. In development, messages
+are stored by Swoosh and can be viewed at [`localhost:4000/dev/mailbox`](http://localhost:4000/dev/mailbox).
+
+Set the recipient and profile URLs when starting Docker to replace the development defaults:
+
+```sh
+CONTACT_RECIPIENT='radcliffsc@gmail.com' \
+SPOTIFY_URL='https://open.spotify.com/artist/your-id' \
+YOUTUBE_URL='https://www.youtube.com/@your-channel' \
+INSTAGRAM_URL='https://www.instagram.com/your-profile' \
+docker compose up --build
+```
+
 Ready to run in production? Please [check our deployment guides](https://hexdocs.pm/phoenix/deployment.html).
 
 ## Learn more

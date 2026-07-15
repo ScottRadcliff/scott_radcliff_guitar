@@ -25,6 +25,8 @@ defmodule ScottRadcliffGuitarWeb.Router do
 
     get "/articles", ArticleController, :index
     get "/articles/:slug", ArticleController, :show
+    get "/contact", ContactController, :index
+    post "/contact", ContactController, :create
   end
 
   scope "/admin", ScottRadcliffGuitarWeb do
