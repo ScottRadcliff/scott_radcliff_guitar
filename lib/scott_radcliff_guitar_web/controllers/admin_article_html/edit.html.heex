@@ -1,0 +1,8 @@
+<.header>
+  Edit article
+  <:subtitle>The public URL updates automatically when the title changes.</:subtitle>
+</.header>
+
+<.article_form changeset={@changeset} action={~p"/admin/articles/#{@article}"} />
+
+<.back navigate={~p"/admin/articles"}>Back to articles</.back>

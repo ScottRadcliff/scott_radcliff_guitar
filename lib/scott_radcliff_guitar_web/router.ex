@@ -35,6 +35,7 @@ defmodule ScottRadcliffGuitarWeb.Router do
     get "/", AdminController, :index
 
     resources "/music_assets", MusicController, only: [:new, :create, :edit, :update, :delete]
+    resources "/articles", AdminArticleController, except: [:show]
   end
 
   # Other scopes may use custom stacks.

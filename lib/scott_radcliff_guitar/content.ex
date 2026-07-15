@@ -12,8 +12,10 @@ defmodule ScottRadcliffGuitar.Content do
   Lists all published articles
   """
   def list_published_articles do
+    now = DateTime.utc_now()
+
     from(a in Article,
-      where: a.status == :published,
+      where: a.status == :published and a.published_at <= ^now,
       order_by: [desc: a.published_at]
     )
     |> Repo.all()
@@ -21,7 +23,9 @@ defmodule ScottRadcliffGuitar.Content do
 
   # Admin / internal
   def list_all_articles do
-    Repo.all(Article)
+    Article
+    |> order_by([a], desc: a.updated_at)
+    |> Repo.all()
   end
 
   @doc """
@@ -38,8 +42,10 @@ defmodule ScottRadcliffGuitar.Content do
   Fetch a published article by slug. Raises if not found.
   """
   def get_published_article_by_slug!(slug) do
+    now = DateTime.utc_now()
+
     Article
-    |> where([a], a.status == :published and a.slug == ^slug)
+    |> where([a], a.status == :published and a.published_at <= ^now and a.slug == ^slug)
     |> Repo.one!()
   end
 

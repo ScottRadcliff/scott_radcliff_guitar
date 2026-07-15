@@ -1,10 +1,22 @@
-<h1>{@article.title}</h1>
-<p>{@article.published_at}</p>
+<.header>
+  {@article.title}
+  <:subtitle :if={@article.published_at}>
+    {Calendar.strftime(@article.published_at, "%B %d, %Y")}
+  </:subtitle>
+</.header>
 
-<div class="prose">
+<p :if={@draft?} class="mt-6 rounded-lg bg-amber-100 px-4 py-3 text-sm text-amber-900">
+  Draft preview — this article is not public.
+</p>
+
+<div class="prose mt-10 max-w-none">
   {ScottRadcliffGuitar.Content.Markdown.to_html(@article.body)}
 </div>
 
-<%= if admin?(@conn) and @article.status == :draft do %>
-  <p><em>This is a draft</em></p>
-<% end %>
+<div :if={ScottRadcliffGuitar.Accounts.User.admin?(@current_user)} class="mt-10">
+  <.link href={~p"/admin/articles/#{@article}/edit"}>
+    <.button>Edit article</.button>
+  </.link>
+</div>
+
+<.back navigate={~p"/articles"}>Back to articles</.back>

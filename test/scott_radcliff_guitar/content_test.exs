@@ -34,7 +34,7 @@ defmodule ScottRadcliffGuitar.ContentTest do
       assert article.title == "some title"
       assert article.body == "some body"
       assert article.slug == "some-title"
-      assert article.published_at == ~U[2026-01-19 19:35:00Z]
+      assert is_nil(article.published_at)
     end
 
     test "create_article/1 with invalid data returns error changeset" do
@@ -75,6 +75,33 @@ defmodule ScottRadcliffGuitar.ContentTest do
     test "change_article/1 returns a article changeset" do
       article = article_fixture()
       assert %Ecto.Changeset{} = Content.change_article(article)
+    end
+  end
+
+  describe "published articles" do
+    import ScottRadcliffGuitar.ContentFixtures
+
+    test "list_published_articles/0 excludes drafts" do
+      published = article_fixture()
+      _draft = article_fixture(%{title: "A private draft", status: :draft})
+
+      assert Content.list_published_articles() == [published]
+    end
+
+    test "publishing sets the publication time when it is missing" do
+      draft = article_fixture(%{status: :draft})
+
+      assert {:ok, article} = Content.update_article(draft, %{status: :published})
+      assert article.status == :published
+      assert article.published_at
+    end
+
+    test "get_published_article_by_slug!/1 excludes drafts" do
+      draft = article_fixture(%{status: :draft})
+
+      assert_raise Ecto.NoResultsError, fn ->
+        Content.get_published_article_by_slug!(draft.slug)
+      end
     end
   end
 end

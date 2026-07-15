@@ -1,11 +1,17 @@
-<h1>Articles</h1>
+<.header>
+  Articles
+  <:subtitle>Writing about guitar, music, and the creative process.</:subtitle>
+</.header>
 
-<ul>
-  <%= for article <- @articles do %>
-    <li>
-      <.link href={~p"/articles/#{article.slug}"}>
-        {article.title}
-      </.link>
-    </li>
-  <% end %>
-</ul>
+<p :if={@articles == []} class="mt-10 text-zinc-600">No published articles yet.</p>
+
+<article :for={article <- @articles} class="mt-10 border-b border-zinc-200 pb-8">
+  <h2 class="text-2xl font-semibold text-zinc-900">
+    <.link href={~p"/articles/#{article.slug}"} class="hover:text-zinc-600">
+      {article.title}
+    </.link>
+  </h2>
+  <time class="mt-2 block text-sm text-zinc-500">
+    {Calendar.strftime(article.published_at, "%B %d, %Y")}
+  </time>
+</article>

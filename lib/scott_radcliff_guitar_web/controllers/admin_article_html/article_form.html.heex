@@ -1,0 +1,18 @@
+<.simple_form :let={f} for={@changeset} action={@action}>
+  <.error :if={@changeset.action}>
+    Please check the errors below.
+  </.error>
+
+  <.input field={f[:title]} type="text" label="Title" required />
+  <.input field={f[:body]} type="textarea" label="Body (Markdown)" rows="20" required />
+  <.input
+    field={f[:status]}
+    type="select"
+    label="Status"
+    options={[{"Draft", :draft}, {"Published", :published}]}
+  />
+
+  <:actions>
+    <.button>Save article</.button>
+  </:actions>
+</.simple_form>

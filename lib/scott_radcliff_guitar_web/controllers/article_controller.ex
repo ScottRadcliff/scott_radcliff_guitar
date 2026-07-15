@@ -1,6 +1,7 @@
 defmodule ScottRadcliffGuitarWeb.ArticleController do
   use ScottRadcliffGuitarWeb, :controller
 
+  alias ScottRadcliffGuitar.Accounts.User
   alias ScottRadcliffGuitar.Content
 
   def index(conn, _params) do
@@ -16,11 +17,10 @@ defmodule ScottRadcliffGuitarWeb.ArticleController do
         Content.get_published_article_by_slug!(slug)
       end
 
-    render(conn, :show, article: article)
+    render(conn, :show, article: article, draft?: article.status == :draft)
   end
 
   defp admin?(conn) do
-    user = conn.assigns[:current_user]
-    user && user.role == "admin"
+    User.admin?(conn.assigns[:current_user])
   end
 end

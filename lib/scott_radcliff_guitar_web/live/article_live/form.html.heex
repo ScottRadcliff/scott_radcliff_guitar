@@ -1,9 +1,0 @@
-<textarea
-  name="article[body]"
-  phx-change="validate"
-  phx-debounce="300"
-/>
-
-<div class="preview">
-  {ScottRadcliffGuitar.Content.Markdown.to_html(@changeset.changes.body || "")}
-</div>
