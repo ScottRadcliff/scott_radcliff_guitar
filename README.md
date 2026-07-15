@@ -25,6 +25,27 @@ To start your Phoenix server:
 
 Now you can visit [`localhost:4000`](http://localhost:4000) from your browser.
 
+## Docker development
+
+Build and start the Phoenix app and PostgreSQL:
+
+```sh
+docker compose up --build
+```
+
+Then visit [`localhost:4000`](http://localhost:4000). The project directory is mounted into
+the container, so Phoenix reloads changes while the services are running. The container creates
+the development database and runs pending migrations when it starts.
+
+Run Mix commands in the app container with:
+
+```sh
+docker compose exec app mix test
+```
+
+Stop the services with `docker compose down`. To also delete the development database and other
+Docker volumes, use `docker compose down --volumes`.
+
 Ready to run in production? Please [check our deployment guides](https://hexdocs.pm/phoenix/deployment.html).
 
 ## Learn more

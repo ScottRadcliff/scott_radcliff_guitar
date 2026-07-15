@@ -1,0 +1,11 @@
+<h1><%= @article.title %></h1>
+<p><%= @article.published_at %></p>
+
+<div class="prose">
+  <%= ScottRadcliffGuitar.Content.Markdown.to_html(@article.body) %>
+</div>
+
+<%= if admin?(@conn) and @article.status == :draft do %>
+  <p><em>This is a draft</em></p>
+<% end %>
+
