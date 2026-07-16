@@ -3,15 +3,17 @@
   <:subtitle>Writing about guitar, music, and the creative process.</:subtitle>
 </.header>
 
-<p :if={@articles == []} class="mt-10 text-zinc-600">No published articles yet.</p>
+<p :if={@articles == []} class="surface mt-10 p-8 text-stone-500">
+  No published articles yet.
+</p>
 
-<article :for={article <- @articles} class="mt-10 border-b border-zinc-200 pb-8">
-  <h2 class="text-2xl font-semibold text-zinc-900">
-    <.link href={~p"/articles/#{article.slug}"} class="hover:text-zinc-600">
+<article :for={article <- @articles} class="mt-10 border-b border-stone-800 pb-8">
+  <h2 class="font-display text-3xl font-semibold text-stone-100">
+    <.link href={~p"/articles/#{article.slug}"} class="transition hover:text-amber-100">
       {article.title}
     </.link>
   </h2>
-  <time class="mt-2 block text-sm text-zinc-500">
+  <time class="mt-3 block text-sm text-stone-500">
     {Calendar.strftime(article.published_at, "%B %d, %Y")}
   </time>
 </article>

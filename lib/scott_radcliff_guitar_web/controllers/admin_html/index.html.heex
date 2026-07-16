@@ -3,10 +3,18 @@
   <:subtitle>Manage content for Scott Radcliff Guitar.</:subtitle>
 </.header>
 
-<.link href={~p"/music_assets"}>
-  <.button>Manage music</.button>
-</.link>
+<div class="mt-10 grid gap-4 sm:grid-cols-2">
+  <.link href={~p"/music_assets"} class="surface group p-6 transition hover:border-amber-300/30">
+    <span class="eyebrow">Library</span>
+    <h2 class="mt-5 font-display text-2xl font-semibold text-stone-100 group-hover:text-amber-100">
+      Manage music
+    </h2>
+  </.link>
 
-<.link href={~p"/admin/articles"} class="ml-3">
-  <.button>Manage articles</.button>
-</.link>
+  <.link href={~p"/admin/articles"} class="surface group p-6 transition hover:border-amber-300/30">
+    <span class="eyebrow">Publishing</span>
+    <h2 class="mt-5 font-display text-2xl font-semibold text-stone-100 group-hover:text-amber-100">
+      Manage articles
+    </h2>
+  </.link>
+</div>

@@ -2,4 +2,112 @@
 @import "tailwindcss/components";
 @import "tailwindcss/utilities";
 
-/* This file is for your main application CSS */
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    @apply bg-stone-950 scroll-smooth;
+  }
+
+  body {
+    @apply min-h-screen bg-stone-950 font-sans text-stone-200 antialiased;
+    background-image:
+      radial-gradient(circle at 15% -10%, rgb(180 137 79 / 0.1), transparent 28rem),
+      linear-gradient(to bottom, rgb(28 25 23 / 0.32), transparent 22rem);
+  }
+
+  ::selection {
+    @apply bg-amber-300 text-stone-950;
+  }
+
+  a,
+  button,
+  input,
+  textarea,
+  select {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-stone-950;
+  }
+}
+
+@layer components {
+  .site-container {
+    @apply mx-auto w-full max-w-5xl px-5 sm:px-8;
+  }
+
+  .site-link {
+    @apply rounded-sm text-sm font-medium text-stone-400 transition hover:text-amber-200;
+  }
+
+  .site-link-muted {
+    @apply rounded-sm text-xs font-medium text-stone-500 transition hover:text-stone-200;
+  }
+
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.24em] text-amber-300/80;
+  }
+
+  .surface {
+    @apply rounded-2xl border border-stone-800 bg-stone-900/60 shadow-2xl shadow-black/10;
+  }
+
+  .article-body {
+    @apply text-[1.0625rem] leading-8 text-stone-300;
+  }
+
+  .article-body > * + * {
+    @apply mt-6;
+  }
+
+  .article-body h1,
+  .article-body h2,
+  .article-body h3 {
+    @apply mt-12 font-display font-semibold leading-tight text-stone-100;
+  }
+
+  .article-body h1 {
+    @apply text-4xl;
+  }
+
+  .article-body h2 {
+    @apply text-3xl;
+  }
+
+  .article-body h3 {
+    @apply text-2xl;
+  }
+
+  .article-body a {
+    @apply text-amber-200 underline decoration-amber-500/50 underline-offset-4 hover:text-amber-100;
+  }
+
+  .article-body ul {
+    @apply list-disc space-y-2 pl-6;
+  }
+
+  .article-body ol {
+    @apply list-decimal space-y-2 pl-6;
+  }
+
+  .article-body blockquote {
+    @apply border-l-2 border-amber-400/60 pl-5 italic text-stone-400;
+  }
+
+  .article-body code {
+    @apply rounded bg-stone-800 px-1.5 py-0.5 font-mono text-sm text-amber-100;
+  }
+
+  .article-body pre {
+    @apply overflow-x-auto rounded-xl border border-stone-800 bg-black/30 p-5;
+  }
+
+  .article-body pre code {
+    @apply bg-transparent p-0 text-stone-300;
+  }
+
+  .media-embed iframe,
+  .media-embed video {
+    @apply aspect-video h-auto w-full rounded-xl;
+  }
+}

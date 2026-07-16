@@ -1,24 +1,45 @@
-<header class="px-4 sm:px-6 lg:px-8">
-  <h1>Scott Radcliff Guitar</h1>
-  <.link href={~p"/"}>
-    Home
-  </.link>
+<header class="border-b border-stone-800/80">
+  <div class="site-container py-6">
+    <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+      <.link
+        href={~p"/"}
+        aria-label="Scott Radcliff Guitar — home"
+        class="group w-fit rounded-sm"
+      >
+        <span class="text-2xl font-semibold tracking-tight text-stone-100 transition group-hover:text-amber-100 sm:text-3xl">
+          Scott Radcliff Guitar
+        </span>
+      </.link>
 
-  <.link href={~p"/music_assets"}>
-    Music
-  </.link>
+      <nav aria-label="Main navigation" class="flex flex-wrap items-center gap-x-5 gap-y-3">
+        <.link href={~p"/"} class="site-link">Home</.link>
+        <.link href={~p"/music_assets"} class="site-link">Music</.link>
+        <.link href={~p"/articles"} class="site-link">Articles</.link>
+        <.link href={~p"/contact"} class="site-link">Contact</.link>
+      </nav>
+    </div>
 
-  <.link href={~p"/articles"}>
-    Articles
-  </.link>
-
-  <.link href={~p"/contact"}>
-    Contact
-  </.link>
+    <div class="mt-4 flex flex-wrap items-center justify-end gap-x-4 gap-y-2 border-t border-stone-800/70 pt-3">
+      <%= if @current_user do %>
+        <span class="text-xs text-stone-600">{@current_user.email}</span>
+        <.link href={~p"/admin"} class="site-link-muted">Admin</.link>
+        <.link href={~p"/users/settings"} class="site-link-muted">Settings</.link>
+        <.link href={~p"/users/log_out"} method="delete" class="site-link-muted">
+          Log out
+        </.link>
+      <% else %>
+        <.link href={~p"/users/log_in"} class="site-link-muted">Admin login</.link>
+      <% end %>
+    </div>
+  </div>
 </header>
-<main class="px-4 py-20 sm:px-6 lg:px-8">
-  <div class="mx-auto max-w-2xl">
+<main class="site-container py-14 sm:py-20">
+  <div class="mx-auto max-w-3xl">
     <.flash_group flash={@flash} />
     {@inner_content}
   </div>
 </main>
+
+<footer class="site-container pb-10 pt-4 text-center text-xs text-stone-600">
+  <p>Scott Radcliff Guitar</p>
+</footer>

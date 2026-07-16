@@ -5,14 +5,14 @@
 
 <nav
   aria-label="Social profiles"
-  class="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold"
+  class="mt-8 flex flex-wrap gap-3 text-sm font-semibold"
 >
   <.link
     :for={{label, url} <- @social_links}
     href={url}
     target="_blank"
     rel="noreferrer"
-    class="text-zinc-700 hover:text-zinc-950"
+    class="rounded-full border border-stone-700 bg-stone-900/60 px-4 py-2 text-stone-300 transition hover:border-amber-400/50 hover:text-amber-100"
   >
     {label} <span aria-hidden="true">↗</span>
   </.link>

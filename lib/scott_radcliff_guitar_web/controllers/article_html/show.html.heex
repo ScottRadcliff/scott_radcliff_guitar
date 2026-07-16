@@ -5,11 +5,14 @@
   </:subtitle>
 </.header>
 
-<p :if={@draft?} class="mt-6 rounded-lg bg-amber-100 px-4 py-3 text-sm text-amber-900">
+<p
+  :if={@draft?}
+  class="mt-6 rounded-lg border border-amber-800/60 bg-amber-950/40 px-4 py-3 text-sm text-amber-200"
+>
   Draft preview — this article is not public.
 </p>
 
-<div class="prose mt-10 max-w-none">
+<div class="article-body mt-12">
   {ScottRadcliffGuitar.Content.Markdown.to_html(@article.body)}
 </div>
 

@@ -1,8 +1,8 @@
 <.header>
-  Edit Music {@music.id}
-  <:subtitle>Use this form to manage music records in your database.</:subtitle>
+  Edit {@music.title}
+  <:subtitle>Update this music entry.</:subtitle>
 </.header>
 
 <.music_form changeset={@changeset} action={~p"/admin/music_assets/#{@music}"} />
 
-<.back navigate={~p"/music_assets"}>Back to music_assets</.back>
+<.back navigate={~p"/music_assets"}>Back to music</.back>
