@@ -12,6 +12,9 @@ defmodule ScottRadcliffGuitarWeb.AdminControllerTest do
 
     conn = conn |> log_in_user(user) |> get(~p"/admin")
 
-    assert html_response(conn, 200) =~ "Manage content for Scott Radcliff Guitar"
+    response = html_response(conn, 200)
+
+    assert response =~ "Manage content for Scott Radcliff Guitar"
+    assert response =~ ~p"/admin/music_assets"
   end
 end

@@ -1,12 +1,7 @@
 <.header>
   {@music.title}
-  <:actions :if={ScottRadcliffGuitar.Accounts.User.admin?(@current_user)}>
-    <.link href={~p"/admin/music_assets/#{@music}/edit"}>
-      <.button>Edit music</.button>
-    </.link>
-  </:actions>
 </.header>
 
 <div class="surface media-embed mt-8 overflow-hidden p-4">{raw(@music.embed_html)}</div>
 
-<.back navigate={~p"/music_assets"}>Back to music_assets</.back>
+<.back navigate={~p"/music_assets"}>Back to music</.back>

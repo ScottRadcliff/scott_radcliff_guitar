@@ -2,9 +2,11 @@
   <.error :if={@changeset.action}>
     Please check the errors below.
   </.error>
-  <.input field={f[:title]} type="text" label="Title" />
+
+  <.input field={f[:title]} type="text" label="Title" required />
   <.input field={f[:url]} type="url" label="URL" />
   <.input field={f[:embed_html]} type="textarea" label="Embed HTML" rows="8" />
+
   <:actions>
     <.button>Save music</.button>
   </:actions>

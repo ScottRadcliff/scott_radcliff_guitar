@@ -1,16 +1,15 @@
 <.header>
   Music
   <:subtitle>Recordings and selected performances.</:subtitle>
-  <:actions :if={ScottRadcliffGuitar.Accounts.User.admin?(@current_user)}>
-    <.link href={~p"/admin/music_assets/new"}>
-      <.button>New Music</.button>
-    </.link>
-  </:actions>
 </.header>
 
 <p :if={@music_assets == []} class="surface mt-10 p-8 text-stone-500">No music yet.</p>
 
 <article :for={asset <- @music_assets} class="surface mt-8 overflow-hidden p-5 sm:p-7">
-  <h2 class="font-display text-2xl font-semibold text-stone-100">{asset.title}</h2>
+  <h2 class="font-display text-2xl font-semibold text-stone-100">
+    <.link href={~p"/music_assets/#{asset}"} class="transition hover:text-amber-100">
+      {asset.title}
+    </.link>
+  </h2>
   <div class="media-embed mt-5 overflow-hidden rounded-xl">{raw(asset.embed_html)}</div>
 </article>

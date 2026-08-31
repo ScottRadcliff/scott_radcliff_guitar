@@ -1,0 +1,43 @@
+<.header>
+  Music
+  <:subtitle>Create, edit, preview, and delete recordings and performances.</:subtitle>
+  <:actions>
+    <.link href={~p"/admin/music_assets/new"}>
+      <.button>New music</.button>
+    </.link>
+  </:actions>
+</.header>
+
+<div :if={@music_assets == []} class="surface mt-10 p-8 text-stone-500">No music yet.</div>
+
+<div :for={music <- @music_assets} class="surface mt-5 p-5 sm:p-6">
+  <div class="flex items-start justify-between gap-6">
+    <div>
+      <h2 class="font-display text-xl font-semibold text-stone-100">{music.title}</h2>
+      <p :if={music.url not in [nil, ""]} class="mt-1 break-all text-sm text-stone-500">
+        {music.url}
+      </p>
+    </div>
+    <div class="flex flex-wrap items-center justify-end gap-4 text-sm font-semibold text-stone-300">
+      <.link href={~p"/music_assets/#{music}"} class="transition hover:text-amber-100">
+        View
+      </.link>
+      <.link
+        href={~p"/admin/music_assets/#{music}/edit"}
+        class="transition hover:text-amber-100"
+      >
+        Edit
+      </.link>
+      <.link
+        href={~p"/admin/music_assets/#{music}"}
+        method="delete"
+        data-confirm="Delete this music entry?"
+        class="text-rose-300 hover:text-rose-200"
+      >
+        Delete
+      </.link>
+    </div>
+  </div>
+</div>
+
+<.back navigate={~p"/admin"}>Back to admin</.back>

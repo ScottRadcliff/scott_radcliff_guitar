@@ -1,0 +1,8 @@
+<.header>
+  Edit music
+  <:subtitle>Update {@music.title}.</:subtitle>
+</.header>
+
+<.music_form changeset={@changeset} action={~p"/admin/music_assets/#{@music}"} />
+
+<.back navigate={~p"/admin/music_assets"}>Back to music</.back>

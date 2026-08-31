@@ -24,6 +24,20 @@ defmodule ScottRadcliffGuitarWeb.MusicControllerTest do
     end
   end
 
+  describe "admin music index" do
+    setup [:register_and_log_in_user, :create_music]
+
+    test "lists music with management actions", %{conn: conn, music: music} do
+      conn = get(conn, ~p"/admin/music_assets")
+      response = html_response(conn, 200)
+
+      assert response =~ music.title
+      assert response =~ "New music"
+      assert response =~ "Edit"
+      assert response =~ "Delete"
+    end
+  end
+
   describe "create music" do
     setup [:register_and_log_in_user]
 
@@ -74,7 +88,7 @@ defmodule ScottRadcliffGuitarWeb.MusicControllerTest do
 
     test "deletes chosen music", %{conn: conn, music: music} do
       conn = delete(conn, ~p"/admin/music_assets/#{music}")
-      assert redirected_to(conn) == ~p"/music_assets"
+      assert redirected_to(conn) == ~p"/admin/music_assets"
 
       assert_error_sent 404, fn ->
         get(conn, ~p"/music_assets/#{music}")
