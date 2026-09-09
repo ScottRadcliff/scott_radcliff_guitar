@@ -11,7 +11,7 @@ defmodule ScottRadcliffGuitarWeb.MusicControllerTest do
     test "lists all music_assets", %{conn: conn} do
       conn = get(conn, ~p"/music_assets")
       assert html_response(conn, 200) =~ "Recordings and selected performances"
-      refute html_response(conn, 200) =~ "New Music"
+      refute html_response(conn, 200) =~ "New music"
     end
   end
 
@@ -20,7 +20,7 @@ defmodule ScottRadcliffGuitarWeb.MusicControllerTest do
 
     test "renders form", %{conn: conn} do
       conn = get(conn, ~p"/admin/music_assets/new")
-      assert html_response(conn, 200) =~ "New Music"
+      assert html_response(conn, 200) =~ "New music"
     end
   end
 
@@ -53,7 +53,7 @@ defmodule ScottRadcliffGuitarWeb.MusicControllerTest do
 
     test "renders errors when data is invalid", %{conn: conn} do
       conn = post(conn, ~p"/admin/music_assets", music: @invalid_attrs)
-      assert html_response(conn, 200) =~ "New Music"
+      assert html_response(conn, 200) =~ "New music"
     end
   end
 
@@ -62,7 +62,7 @@ defmodule ScottRadcliffGuitarWeb.MusicControllerTest do
 
     test "renders form for editing chosen music", %{conn: conn, music: music} do
       conn = get(conn, ~p"/admin/music_assets/#{music}/edit")
-      assert html_response(conn, 200) =~ "Update this music entry"
+      assert html_response(conn, 200) =~ "Edit music"
     end
   end
 
@@ -79,7 +79,7 @@ defmodule ScottRadcliffGuitarWeb.MusicControllerTest do
 
     test "renders errors when data is invalid", %{conn: conn, music: music} do
       conn = put(conn, ~p"/admin/music_assets/#{music}", music: @invalid_attrs)
-      assert html_response(conn, 200) =~ "Update this music entry"
+      assert html_response(conn, 200) =~ "Edit music"
     end
   end
 

@@ -8,7 +8,8 @@ defmodule ScottRadcliffGuitarWeb.Endpoint do
     store: :cookie,
     key: "_scott_radcliff_guitar_key",
     signing_salt: "4pXAXzqR",
-    same_site: "Lax"
+    same_site: "Lax",
+    secure: Application.compile_env(:scott_radcliff_guitar, :secure_cookies)
   ]
 
   socket "/live", Phoenix.LiveView.Socket,

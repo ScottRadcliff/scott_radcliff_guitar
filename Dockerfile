@@ -1,3 +1,4 @@
+# Development only. Production uses Gigalixir release buildpacks.
 FROM elixir:1.17.2-slim
 
 RUN apt-get update \

@@ -9,6 +9,8 @@ import Config
 
 config :scott_radcliff_guitar,
   ecto_repos: [ScottRadcliffGuitar.Repo],
+  secure_cookies: false,
+  mail_sender: {"Scott Radcliff Guitar", "contact@example.com"},
   generators: [timestamp_type: :utc_datetime]
 
 # Configures the endpoint

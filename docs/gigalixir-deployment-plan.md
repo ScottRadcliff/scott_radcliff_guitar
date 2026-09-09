@@ -11,14 +11,50 @@
 - An external transactional email provider
 - Manual deployment for the first release, followed by CI deployment
 
-Current local state:
+## Implementation status
 
-- The Gigalixir CLI is not installed.
-- No Gigalixir Git remote exists.
-- The repository uses the `main` branch.
-- The local runtime is Elixir 1.18.1 and Erlang/OTP 26.2.5.
-- Production compilation and asset generation succeed.
-- The test suite currently has four stale music-page copy assertion failures.
+Repository preparation is implemented locally:
+
+- Corrected stale music-controller copy assertions.
+- Consolidated production runtime configuration; enabled the server, HTTPS redirects,
+  secure cookies, explicit origins, and PostgreSQL TLS with certificate verification.
+- Added release buildpacks, pinned runtime versions, asset build entry point, migration
+  tooling, and `bin/bootstrap_admin` (requires `ADMIN_EMAIL` and `ADMIN_PASSWORD`).
+- Configured Resend provisionally using the existing Swoosh/Finch dependencies.
+  Confirm the provider and verify the sender domain before deployment.
+- Updated Mint from 1.9.3 to 1.10.0 after dependency resolution reported security advisories.
+- Docker and Compose remain development-only.
+
+Local validation completed:
+
+- `mix format --check-formatted` and `mix compile --warnings-as-errors` passed.
+- `mix audit` passed after updating Mint.
+- `docker compose run --rm --entrypoint mix app test`: 170 tests, zero failures.
+  Native tests were blocked by Postgres.app connection permissions.
+- `MIX_ENV=prod mix assets.deploy` and `MIX_ENV=prod mix release --overwrite` passed.
+- Generated release includes executable server, migration, and bootstrap scripts.
+
+The actual Gigalixir build, managed database connection, email delivery, and live
+HTTPS/cookie behavior still require staging verification.
+
+No Gigalixir resources have been provisioned or deployed. The decisions listed below
+remain required before external provisioning.
+
+Production environment variables:
+
+| Variable | Purpose |
+| --- | --- |
+| `PHX_HOST` | Required canonical hostname without scheme or path. Use the actual Gigalixir hostname for the initial deployment, then switch to the custom domain. |
+| `GIGALIXIR_HOST` | Optional actual Gigalixir hostname without scheme or path; explicitly permits its LiveView origin after switching the canonical host. |
+| `DATABASE_URL` | Required managed PostgreSQL connection URL. |
+| `SECRET_KEY_BASE` | Required session signing secret supplied by Gigalixir. |
+| `MAIL_FROM` | Required sender email address on a verified domain. |
+| `RESEND_API_KEY` | Required Resend API credential; set through Gigalixir configuration. |
+| `PORT`, `POOL_SIZE` | Platform values; default to 4000 and 10 respectively. |
+
+`ssl: true` uses Postgrex certificate and hostname verification. Validate the managed
+database certificate chain during the first deployment; do not disable verification
+if certificate configuration needs adjustment.
 
 ## Phase 1: Prepare the repository
 
@@ -148,7 +184,8 @@ gigalixir config:set \
   INSTAGRAM_URL=https://www.instagram.com/...
 ```
 
-Add the environment variables required by the selected email provider. Because changing configuration restarts the application, related values should be set together.
+For the provisional Resend adapter, also set `MAIL_FROM` and `RESEND_API_KEY`.
+Set `GIGALIXIR_HOST` to the actual hostname assigned to the application. Because changing configuration restarts the application, related values should be set together.
 
 Never commit credentials to the repository or place real secret values in this document.
 
@@ -189,7 +226,17 @@ gigalixir config:set \
   ADMIN_PASSWORD='generated unique password'
 ```
 
-Run the seed through a dedicated release-aware bootstrap command. Verify the production login, then immediately remove the bootstrap password:
+Run the release-aware bootstrap command through a Gigalixir SSH session:
+
+```sh
+gigalixir ps:ssh
+/app/bin/bootstrap_admin
+exit
+```
+
+This command creates a confirmed administrator and leaves an existing account's
+password unchanged. It does not run migrations. Verify the production login, then
+immediately remove the bootstrap password:
 
 ```sh
 gigalixir config:unset ADMIN_PASSWORD

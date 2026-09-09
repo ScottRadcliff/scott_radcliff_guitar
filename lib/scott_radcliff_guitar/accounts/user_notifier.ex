@@ -8,7 +8,7 @@ defmodule ScottRadcliffGuitar.Accounts.UserNotifier do
     email =
       new()
       |> to(recipient)
-      |> from({"ScottRadcliffGuitar", "contact@example.com"})
+      |> from(Application.fetch_env!(:scott_radcliff_guitar, :mail_sender))
       |> subject(subject)
       |> text_body(body)
 

@@ -9,7 +9,7 @@ defmodule ScottRadcliffGuitar.Contact.Notifier do
 
     new()
     |> to(recipient)
-    |> from({"Scott Radcliff Guitar", "contact@example.com"})
+    |> from(Application.fetch_env!(:scott_radcliff_guitar, :mail_sender))
     |> reply_to({message.name, message.email})
     |> subject("Website contact: #{message.subject}")
     |> text_body(body(message))
