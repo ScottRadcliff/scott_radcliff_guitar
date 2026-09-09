@@ -61,7 +61,8 @@ defmodule ScottRadcliffGuitar.MixProject do
       {:dns_cluster, "~> 0.1.1"},
       {:bandit, "~> 1.12"},
       {:mdex, "~> 0.13.3"},
-      {:slugify, "~> 1.3"}
+      {:slugify, "~> 1.3"},
+      {:mix_audit, "~> 2.1", only: [:dev, :test], runtime: false}
     ]
   end
 
@@ -77,6 +78,7 @@ defmodule ScottRadcliffGuitar.MixProject do
       "ecto.setup": ["ecto.create", "ecto.migrate", "run priv/repo/seeds.exs"],
       "ecto.reset": ["ecto.drop", "ecto.setup"],
       test: ["ecto.create --quiet", "ecto.migrate --quiet", "test"],
+      audit: ["hex.audit", "deps.audit"],
       "assets.setup": ["tailwind.install --if-missing", "esbuild.install --if-missing"],
       "assets.build": ["tailwind scott_radcliff_guitar", "esbuild scott_radcliff_guitar"],
       "assets.deploy": [
