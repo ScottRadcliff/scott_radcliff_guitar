@@ -59,7 +59,8 @@ Set the recipient and profile URLs when starting Docker to replace the developme
 
 ```sh
 CONTACT_RECIPIENT='radcliffsc@gmail.com' \
-SPOTIFY_URL='https://open.spotify.com/artist/your-id' \
+SPOTIFY_URL='https://open.spotify.com/artist/1Gwp1Dx34RR9WRPZP0rEqB' \
+SOUNDCLOUD_URL='https://soundcloud.com/scott-radcliff' \
 YOUTUBE_URL='https://www.youtube.com/@your-channel' \
 INSTAGRAM_URL='https://www.instagram.com/your-profile' \
 docker compose up --build

@@ -4,8 +4,10 @@ defmodule ScottRadcliffGuitarWeb.MusicController do
   alias ScottRadcliffGuitar.MusicAssets
 
   def index(conn, _params) do
-    music_assets = MusicAssets.list_music_assets()
-    render(conn, :index, music_assets: music_assets)
+    render(conn, :index,
+      page_title: "Music",
+      music_links: Application.fetch_env!(:scott_radcliff_guitar, :music_links)
+    )
   end
 
   def show(conn, %{"id" => id}) do

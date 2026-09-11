@@ -21,6 +21,8 @@ defmodule ScottRadcliffGuitarWeb.Router do
     pipe_through :browser
 
     get "/", PageController, :home
+    get "/lessons", PageController, :lessons
+    post "/lessons", PageController, :create_lesson_inquiry
     resources "/music_assets", MusicController, only: [:index, :show]
 
     get "/articles", ArticleController, :index

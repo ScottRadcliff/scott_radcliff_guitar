@@ -1,0 +1,39 @@
+<.header>Guitar Lessons</.header>
+
+<div class="article-body mt-8">
+  <%!-- Add your introduction and lesson details here using paragraphs, headings, and lists. --%>
+</div>
+
+<.simple_form :let={f} for={@changeset} action={~p"/lessons"}>
+  <.error :if={@changeset.action}>Please check the form and try again.</.error>
+  <.error :for={{:base, {message, _}} <- @changeset.errors}>{message}</.error>
+
+  <.input
+    field={f[:first_name]}
+    type="text"
+    label="First name"
+    autocomplete="given-name"
+    maxlength="49"
+    required
+  />
+  <.input
+    field={f[:last_name]}
+    type="text"
+    label="Last name"
+    autocomplete="family-name"
+    maxlength="50"
+    required
+  />
+  <.input
+    field={f[:email]}
+    type="email"
+    label="Email"
+    autocomplete="email"
+    maxlength="160"
+    required
+  />
+
+  <:actions>
+    <.button>Ask about lessons</.button>
+  </:actions>
+</.simple_form>

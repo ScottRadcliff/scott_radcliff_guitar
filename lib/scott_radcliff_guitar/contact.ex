@@ -1,5 +1,31 @@
 defmodule ScottRadcliffGuitar.Contact do
-  alias ScottRadcliffGuitar.Contact.{Message, Notifier}
+  alias ScottRadcliffGuitar.Contact.{LessonInquiry, Message, Notifier}
+
+  def change_lesson_inquiry(attrs \\ %{}) do
+    LessonInquiry.changeset(%LessonInquiry{}, attrs)
+  end
+
+  def deliver_lesson_inquiry(attrs) do
+    changeset = change_lesson_inquiry(attrs)
+
+    with {:ok, inquiry} <- Ecto.Changeset.apply_action(changeset, :insert) do
+      case deliver_message(%{
+             name: "#{inquiry.first_name} #{inquiry.last_name}",
+             email: inquiry.email,
+             subject: "Guitar lesson inquiry",
+             message: "I'd like details about guitar lessons and scheduling."
+           }) do
+        {:ok, _message} ->
+          {:ok, inquiry}
+
+        {:error, _reason} ->
+          {:error,
+           changeset
+           |> Ecto.Changeset.add_error(:base, "Your inquiry could not be sent. Please try again.")
+           |> Map.put(:action, :insert)}
+      end
+    end
+  end
 
   def change_message(%Message{} = message, attrs \\ %{}) do
     Message.changeset(message, attrs)

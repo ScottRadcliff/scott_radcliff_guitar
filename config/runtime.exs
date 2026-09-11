@@ -2,8 +2,14 @@ import Config
 
 config :scott_radcliff_guitar,
   contact_recipient: System.get_env("CONTACT_RECIPIENT", "radcliffsc@gmail.com"),
+  music_links: [
+    {"Spotify",
+     System.get_env("SPOTIFY_URL", "https://open.spotify.com/artist/1Gwp1Dx34RR9WRPZP0rEqB")},
+    {"SoundCloud", System.get_env("SOUNDCLOUD_URL", "https://soundcloud.com/scott-radcliff")}
+  ],
   social_links: [
-    {"Spotify", System.get_env("SPOTIFY_URL", "https://open.spotify.com")},
+    {"Spotify",
+     System.get_env("SPOTIFY_URL", "https://open.spotify.com/artist/1Gwp1Dx34RR9WRPZP0rEqB")},
     {"YouTube", System.get_env("YOUTUBE_URL", "https://www.youtube.com")},
     {"Instagram", System.get_env("INSTAGRAM_URL", "https://www.instagram.com")}
   ]

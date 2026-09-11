@@ -13,7 +13,8 @@ services:
       ADMIN_EMAIL: ${ADMIN_EMAIL:-radcliffsc@gmail.com}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-radcliffsc@gmail.com}
       CONTACT_RECIPIENT: ${CONTACT_RECIPIENT:-radcliffsc@gmail.com}
-      SPOTIFY_URL: ${SPOTIFY_URL:-https://open.spotify.com}
+      SPOTIFY_URL: ${SPOTIFY_URL:-https://open.spotify.com/artist/1Gwp1Dx34RR9WRPZP0rEqB}
+      SOUNDCLOUD_URL: ${SOUNDCLOUD_URL:-https://soundcloud.com/scott-radcliff}
       YOUTUBE_URL: ${YOUTUBE_URL:-https://www.youtube.com}
       INSTAGRAM_URL: ${INSTAGRAM_URL:-https://www.instagram.com}
       PORT: "4000"
