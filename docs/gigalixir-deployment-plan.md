@@ -2,6 +2,33 @@
 
 ## First deployment: free-tier rehearsal
 
+Latest deployment result: merged main commit `834c4a8` is running as healthy
+release 10 at https://scottradcliff.gigalixirapp.com/ on `gigalixir-26`, with one
+size-0.3 replica. The remote main branch matches that commit. Initial concurrent
+pushes caused a remote reference-lock error after release creation; a serial
+retry completed successfully.
+
+Home, music, lessons, contact, login, and articles return HTTP 200. The three
+content migrations through `20260120193534` have been applied. The auth migration
+`20260715170912` remains pending because legacy `users` and `users_tokens` tables
+already exist. There is one legacy user, zero legacy posts, and no `role` column
+on users. Preserve that account and implement an explicit compatibility migration
+before finishing administrator setup. Do not run all pending migrations blindly.
+
+The deployed Repo connects successfully without changing the application's TLS
+configuration. The local psql certificate failure described below did not block
+the deployed connection. SSH access works with the registered local `id_rsa` key;
+use `gigalixir ps:run` for release RPC so Gigalixir loads its runtime environment.
+Direct `ps:ssh` RPC failed with `:noconnection`.
+
+Fresh remote dependency resolution reports advisories for Bandit, Decimal, Ecto,
+Mint, Phoenix HTML, and Plug Crypto. Review and update affected dependencies;
+earlier clean local audit results are superseded by this remote build result.
+Email delivery and administrator access have not been verified.
+
+The discovery and preparation notes below are historical where they conflict
+with this latest deployment result.
+
 User decision: start free. This section supersedes the paid provisioning
 recommendations below for the first deployment; those remain the later production target.
 
