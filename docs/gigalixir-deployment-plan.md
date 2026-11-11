@@ -5,6 +5,34 @@
 User decision: start free. This section supersedes the paid provisioning
 recommendations below for the first deployment; those remain the later production target.
 
+Account discovery: Gigalixir CLI 1.39.0 is installed and the saved login works.
+The account tier is FREE. The user confirmed reusing `scottradcliff`, on GCP
+`us-central1`, size 0.3, with zero replicas. Its release history includes deployments in December 2022 and
+January 2023, plus a DATABASE_URL configuration change in March 2026. The deployed
+commit is not present in this repository's local object database, so this does
+not establish that the current application was previously deployed.
+
+The `gigalixir` Git remote is now connected. The app stack has been changed from
+`gigalixir-20` to `gigalixir-26`; the app remains stopped, at reported version 12.
+An existing FREE database is AVAILABLE and is being preserved. `POOL_SIZE=2` is
+confirmed. `PHX_HOST=scottradcliff.gigalixirapp.com` and a newly generated
+`SECRET_KEY_BASE` have been configured without exposing the secret. One SSH key
+is already registered; its match to a local key still needs verification.
+`MAIL_FROM` and `RESEND_API_KEY` are now present, verified without printing their
+values. No code has been pushed or migrated.
+
+Database preflight is currently blocked by TLS trust: a certificate-verified,
+read-only psql connection fails with `certificate verify failed` before database
+authentication. The endpoint presents a certificate for
+`us-central1-free-tier-barley.db.gigalixir.net`, signed by the private
+`O=Gigalixir, CN=Gigalixir CA`; OpenSSL reports a self-signed certificate in the
+chain. The public system trust store does not trust that CA. Obtain the database
+CA certificate or its independently verified fingerprint from Gigalixir support,
+then configure explicit CA trust while retaining peer and hostname verification.
+Do not trust a CA merely because the unverified database connection supplied it.
+The current application uses verified TLS as well, so resolve this before pushing.
+After TLS works, inspect the existing schema and migration history before migrating.
+
 1. Fix the stale music-page test assertion and lessons-template formatting. Add
    throttling for authentication and email forms before public exposure.
 2. Rerun tests, dependency audits, and the production assets/release build.
@@ -56,7 +84,8 @@ client-IP handling before scaling beyond one replica.
 Latest validation: 178 tests pass in Docker with an isolated test database;
 formatting, compilation with warnings as errors, dependency audit, production
 assets build, and release packaging pass. Older validation results below are
-historical. No account connection or deployment has been performed.
+historical. Account connection and stack/configuration preparation are complete;
+the new code has not been deployed.
 
 ## Recommended architecture
 
