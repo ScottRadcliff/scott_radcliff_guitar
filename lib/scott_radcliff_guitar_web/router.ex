@@ -9,6 +9,7 @@ defmodule ScottRadcliffGuitarWeb.Router do
     plug :fetch_live_flash
     plug :put_root_layout, html: {ScottRadcliffGuitarWeb.Layouts, :root}
     plug :protect_from_forgery
+    plug ScottRadcliffGuitarWeb.RateLimit
     plug :put_secure_browser_headers
     plug :fetch_current_user
   end

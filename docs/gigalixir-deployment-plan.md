@@ -1,5 +1,63 @@
 # Gigalixir Production Deployment Plan
 
+## First deployment: free-tier rehearsal
+
+User decision: start free. This section supersedes the paid provisioning
+recommendations below for the first deployment; those remain the later production target.
+
+1. Fix the stale music-page test assertion and lessons-template formatting. Add
+   throttling for authentication and email forms before public exposure.
+2. Rerun tests, dependency audits, and the production assets/release build.
+3. Install and authenticate the Gigalixir CLI; inspect existing applications and
+   account tier before creating anything. Keep the account on the free tier.
+4. Create or connect the application and use its assigned Gigalixir hostname as
+   `PHX_HOST`. Defer custom-domain changes until the rehearsal passes.
+5. Create the database with `gigalixir pg:create --free`. Explicitly verify
+   `POOL_SIZE=2`, `DATABASE_URL`, and the required application/email secrets.
+6. Register an SSH public key and verify remote-console access on the free account.
+   Use `gigalixir ps:migrate` for migrations and `/app/bin/bootstrap_admin` via
+   `gigalixir ps:ssh` for bootstrap. Bootstrap now uses release RPC to reuse the
+   running node's Repo pool. Do not use a separate release `eval` process while
+   the free database's two connections are occupied. The getting-started guide
+   supports free release deploys; database/runtime guides document remote-console
+   migrations. One pricing table conflicts about SSH availability, so confirm
+   access before pushing; do not upgrade merely to follow the runbook.
+7. Deploy, migrate, bootstrap the administrator, remove `ADMIN_PASSWORD`, and
+   verify public pages, admin edits, draft privacy, email, resets, LiveView,
+   static assets, HTTPS, and cookies.
+
+Free-tier constraints: one web instance up to size 0.5; database limited to two
+connections and 10,000 rows, with no backups. Inactive databases can be destroyed,
+and apps are subject to inactivity scale-down. Use replaceable rehearsal data.
+Signup requires a credit card for a temporary verification hold.
+
+Moving to Standard later requires an explicit database export/import; upgrading
+the account does not automatically migrate the free database. Rehearse recovery
+and enable monitoring before treating the site as production.
+
+Current sources:
+
+- https://docs.gigalixir.com/tiers-pricing
+- https://docs.gigalixir.com/database/free-tier
+- https://docs.gigalixir.com/getting-started-guide/phoenix-releases-deploy
+- https://docs.gigalixir.com/database
+- https://docs.gigalixir.com/runtime
+
+Local preparation includes the music-page assertion fix, lessons formatting,
+and supervised in-memory throttling for the initial single replica. Login permits
+60 attempts/minute site-wide and 10 per email per 15 minutes; contact and lessons
+share 10 submissions/minute; resets permit 10 requests/minute site-wide and
+3 per email per 15 minutes. HTTP limits return 429 with `Retry-After`; reset
+throttling retains the generic account-existence response. Counters expire,
+are bounded to 10,000 keys, and reset on process restart. Site-wide limits mean
+a burst can temporarily block other visitors. Revisit shared storage and trusted
+client-IP handling before scaling beyond one replica.
+
+Latest validation: 178 tests pass in Docker with an isolated test database;
+formatting, compilation with warnings as errors, dependency audit, production
+assets build, and release packaging pass. Older validation results below are
+historical. No account connection or deployment has been performed.
+
 ## Recommended architecture
 
 - Gigalixir Elixir Releases on the `gigalixir-26` stack

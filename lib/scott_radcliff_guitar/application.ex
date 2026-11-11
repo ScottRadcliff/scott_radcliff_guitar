@@ -9,6 +9,7 @@ defmodule ScottRadcliffGuitar.Application do
   def start(_type, _args) do
     children = [
       ScottRadcliffGuitarWeb.Telemetry,
+      ScottRadcliffGuitar.RateLimiter,
       ScottRadcliffGuitar.Repo,
       {DNSCluster,
        query: Application.get_env(:scott_radcliff_guitar, :dns_cluster_query) || :ignore},

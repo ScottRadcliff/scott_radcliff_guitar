@@ -2,4 +2,5 @@
 set -eu
 
 cd -P -- "$(dirname -- "$0")"
-exec ./scott_radcliff_guitar eval ScottRadcliffGuitar.Release.bootstrap_admin
+# Reuse the running node's Repo pool (free databases allow only two connections).
+exec ./scott_radcliff_guitar rpc ScottRadcliffGuitar.Release.bootstrap_admin

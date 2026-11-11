@@ -2,10 +2,32 @@ defmodule ScottRadcliffGuitarWeb.UserForgotPasswordLiveTest do
   use ScottRadcliffGuitarWeb.ConnCase, async: true
 
   import Phoenix.LiveViewTest
+  import Swoosh.TestAssertions
   import ScottRadcliffGuitar.AccountsFixtures
 
   alias ScottRadcliffGuitar.Accounts
   alias ScottRadcliffGuitar.Repo
+
+  test "throttled resets keep the generic response and do not send email", %{conn: conn} do
+    user = user_fixture()
+    key = ScottRadcliffGuitar.RateLimiter.email_key(:password_reset, user.email)
+
+    for _ <- 1..3 do
+      assert :ok = ScottRadcliffGuitar.RateLimiter.check(key, 3, 900_000)
+    end
+
+    {:ok, lv, _html} = live(conn, ~p"/users/reset_password")
+
+    {:ok, conn} =
+      lv
+      |> form("#reset_password_form", user: %{"email" => user.email})
+      |> render_submit()
+      |> follow_redirect(conn, "/")
+
+    assert Phoenix.Flash.get(conn.assigns.flash, :info) =~ "If your email is in our system"
+    assert Repo.all(Accounts.UserToken) == []
+    refute_email_sent()
+  end
 
   describe "Forgot password page" do
     test "renders email page", %{conn: conn} do

@@ -2,6 +2,7 @@ defmodule ScottRadcliffGuitarWeb.UserForgotPasswordLive do
   use ScottRadcliffGuitarWeb, :live_view
 
   alias ScottRadcliffGuitar.Accounts
+  alias ScottRadcliffGuitar.RateLimiter
 
   def render(assigns) do
     ~H"""
@@ -31,7 +32,9 @@ defmodule ScottRadcliffGuitarWeb.UserForgotPasswordLive do
   end
 
   def handle_event("send_email", %{"user" => %{"email" => email}}, socket) do
-    if user = Accounts.get_user_by_email(email) do
+    with :ok <- RateLimiter.check(:password_reset, 10, 60_000),
+         :ok <- RateLimiter.check(RateLimiter.email_key(:password_reset, email), 3, 900_000),
+         user when not is_nil(user) <- Accounts.get_user_by_email(email) do
       Accounts.deliver_user_reset_password_instructions(
         user,
         &url(~p"/users/reset_password/#{&1}")

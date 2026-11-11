@@ -10,7 +10,7 @@ defmodule ScottRadcliffGuitarWeb.MusicControllerTest do
   describe "index" do
     test "lists all music_assets", %{conn: conn} do
       conn = get(conn, ~p"/music_assets")
-      assert html_response(conn, 200) =~ "Recordings and selected performances"
+      assert html_response(conn, 200) =~ "Listen to my music on Spotify and SoundCloud."
       refute html_response(conn, 200) =~ "New music"
     end
   end
