@@ -13,7 +13,8 @@ defmodule ScottRadcliffGuitar.Contact do
              name: "#{inquiry.first_name} #{inquiry.last_name}",
              email: inquiry.email,
              subject: "Guitar lesson inquiry",
-             message: "I'd like details about guitar lessons and scheduling."
+             message:
+               "I'd like details about guitar lessons and scheduling.\n\n#{inquiry.details}"
            }) do
         {:ok, _message} ->
           {:ok, inquiry}
