@@ -52,9 +52,22 @@ if config_env() == :prod do
 
   config :scott_radcliff_guitar, :dns_cluster_query, System.get_env("DNS_CLUSTER_QUERY")
 
+  database_url = System.fetch_env!("DATABASE_URL")
+  database_host = URI.parse(database_url).host || ""
+
+  # Render's private Postgres endpoint uses a self-signed certificate.
+  # Require TLS there while keeping certificate verification for other endpoints.
+  database_ssl =
+    if render_host && System.get_env("RENDER_POSTGRES_INTERNAL") == "true" &&
+         Regex.match?(~r/^dpg-[a-z0-9-]+$/, database_host) do
+      [verify: :verify_none]
+    else
+      true
+    end
+
   config :scott_radcliff_guitar, ScottRadcliffGuitar.Repo,
-    url: System.fetch_env!("DATABASE_URL"),
-    ssl: true,
+    url: database_url,
+    ssl: database_ssl,
     pool_size: String.to_integer(System.get_env("POOL_SIZE", "10")),
     socket_options: if(System.get_env("ECTO_IPV6") in ~w(true 1), do: [:inet6], else: [])
 
