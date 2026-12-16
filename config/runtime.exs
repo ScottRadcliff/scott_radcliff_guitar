@@ -40,12 +40,13 @@ if config_env() == :dev do
 end
 
 if config_env() == :prod do
-  host = System.fetch_env!("PHX_HOST")
+  render_host = System.get_env("RENDER_EXTERNAL_HOSTNAME")
+  host = System.get_env("PHX_HOST") || render_host || System.fetch_env!("PHX_HOST")
   gigalixir_host = System.get_env("GIGALIXIR_HOST")
 
   origins =
     Enum.map(
-      Enum.uniq(Enum.reject([host, gigalixir_host], &(&1 in [nil, ""]))),
+      Enum.uniq(Enum.reject([host, gigalixir_host, render_host], &(&1 in [nil, ""]))),
       &("https://" <> &1)
     )
 

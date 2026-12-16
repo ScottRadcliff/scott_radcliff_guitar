@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+
+export MIX_ENV=prod
+
+mix deps.get --only prod
+mix assets.setup
+mix assets.deploy
+mix release --overwrite
